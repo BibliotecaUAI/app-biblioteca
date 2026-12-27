@@ -6,23 +6,37 @@
     <title>Bibliotecas UAI</title>
     <meta name="description" content="Tus préstamos, reservas y carnet de biblioteca" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0B0B0C" />
+    <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Biblioteca UAI" />
     <link rel="manifest" href="app.webmanifest" />
     <link rel="apple-touch-icon" href="icono-180.png" />
     <style id="expo-reset">
-      html, body { height: 100%; background: #0B0B0C; }
+      html, body { height: 100%; margin: 0; background: #000; }
       body { overflow: hidden; -webkit-tap-highlight-color: transparent; }
       #root { display: flex; height: 100%; flex: 1; }
-      input, textarea { outline-color: #6493B5; }
-      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+      /* Instalada en el iPhone, 100% no cuenta la barra de la hora y dejaba una franja vacía abajo */
+      @media (display-mode: standalone) { html, body { height: 100vh; } }
+      input, textarea { outline-color: #4B96C0; }
+      :focus-visible { outline: 2px solid #A7CBDF; outline-offset: 3px; }
+      [data-halo] { animation: halo 3s ease-out infinite; }
+      [data-respira] { animation: respira 3s ease-in-out infinite; }
+      [data-refleja] { -webkit-box-reflect: below 5px linear-gradient(transparent 74%, rgb(0 0 0 / .34)); }
+      .lente { position: fixed; z-index: 99; pointer-events: none; animation: lente .2s cubic-bezier(.2,.8,.3,1); transition: opacity .24s; box-shadow: 0 0 0 .7px rgb(20 24 30/.5), inset 0 0 0 1.6px rgb(255 255 255/.95), inset 0 0 0 2.6px rgb(40 48 58/.22), inset 0 0 13px 2px rgb(20 28 36/.30), inset 0 5px 9px -3px rgb(255 255 255/.95), inset 0 -6px 11px -4px rgb(141 181 211/.95), 0 7px 18px rgb(0 0 0/.30); background: radial-gradient(38% 34% at 24% 15%, rgb(255 255 255/.75), transparent 72%), radial-gradient(22% 22% at 80% 88%, rgb(167 203 223/.8), transparent 75%), linear-gradient(150deg, rgb(255 255 255/.20), transparent 34% 66%, rgb(141 181 211/.20)); }
+      .lente.va { opacity: 0; }
+      @keyframes lente { from { opacity: 0; transform: scale(1.14); } }
+      .bolita { -webkit-appearance: none; appearance: none; box-sizing: border-box; display: block; width: 84%; margin: 2px 0 0 11%; height: 28px; background: linear-gradient(#AEB9C2, #AEB9C2) center/100% 3px no-repeat; }
+      .bolita::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #4B96C0; border: 3px solid #fff; box-shadow: 0 1px 5px rgb(0 0 0 / .4); }
+      .bolita::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #4B96C0; border: 3px solid #fff; }
+      @keyframes halo { 0% { opacity: .7; transform: none; } 60%, 100% { opacity: 0; transform: scale(1.06, 1.3); } }
+      @keyframes respira { 50% { box-shadow: 0 0 0 7px rgb(75 150 192 / .22); } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } [data-halo] { opacity: 0; } }
     </style>
   <link rel="icon" href="favicon.ico"/></head>
   <body>
     <noscript>Esta app necesita JavaScript.</noscript>
     <div id="root"></div>
-  <script src="AppEntry-a90ddab92d012a45d762d23870b5bb17.js" defer></script>
+  <script src="AppEntry-48f714e4418c0aa30c30ea469acf86f4.js" defer></script>
 <script src="registro.js" defer></script></body>
 </html>

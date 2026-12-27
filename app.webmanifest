@@ -1,2 +1,2 @@
-{ "id": "biblioteca-uai", "name": "Bibliotecas UAI", "short_name": "Biblioteca UAI", "description": "Tus préstamos, reservas y carnet de biblioteca", "lang": "es-CL", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#0B0B0C", "theme_color": "#0B0B0C",
+{ "id": "biblioteca-uai", "name": "Bibliotecas UAI", "short_name": "Biblioteca UAI", "description": "Tus préstamos, reservas y carnet de biblioteca", "lang": "es-CL", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait", "background_color": "#05080B", "theme_color": "#05080B",
   "icons": [ { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" } ] }
